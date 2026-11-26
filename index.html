@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سامانه دانش‌آموزی دبیرستان پسرانه گویا</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="login-view" class="login-page">
+<div class="login-bg" aria-hidden="true"></div>
+<div class="login-card">
+<div class="login-head">
+<img src="logo-mygouya.jpg" alt="لوگوی گویا" class="logo-main">
+<div><h1 id="school-name-login">دبیرستان پسرانه گویا</h1>
+<p id="school-sub-login">متوسطه اول غیرانتفاعی • سال تحصیلی ۱۴۰۵-۱۴۰۶</p>
+<p class="slogan">«مدرسه امروز، جامعه فردا»</p></div>
+</div>
+<form id="login-form" autocomplete="off">
+<label for="username">نام کاربری (شماره دانش‌آموزی)</label>
+<input id="username" name="username" inputmode="numeric" placeholder="مثلاً 90101" required>
+<label for="password">رمز عبور</label>
+<input id="password" name="password" type="password" placeholder="رمز عبور" required>
+<p id="login-error" class="error" role="alert" hidden></p>
+<button type="submit" class="btn-primary">ورود به پنل شخصی</button>
+</form>
+<div class="demo-box">
+<strong>حساب‌های دانش‌آموزی (رمز همه: 1234)</strong>
+<div class="demo-btns">
+<button type="button" data-u="90101" data-p="1234">شهداد • 90101</button>
+<button type="button" data-u="90102" data-p="1234">عرفان • 90102</button>
+<button type="button" data-u="90103" data-p="1234">رادمهر • 90103</button>
+</div>
+<small>ورود مدیریت: نام کاربری <b>admin</b> • رمز <b>1234</b></small>
+<small style="display:block;margin-top:6px">ورود معلم: مثلاً <b>lasemi</b> (عربی) • <b>mirzaei</b> (ریاضی) • <b>karimi</b> (فیزیک) • <b>rezaei</b> (شیمی) — رمز همه <b>1234</b></small>
+<div class="demo-btns">
+<button type="button" data-u="lasemi" data-p="1234">معلم عربی</button>
+<button type="button" data-u="karimi" data-p="1234">معلم فیزیک</button>
+<button type="button" data-u="rezaei" data-p="1234">معلم شیمی</button>
+</div>
+</div>
+</div>
+<p class="login-foot" id="school-foot-login"></p>
+</div>
+<div id="app-view" class="app" hidden>
+<aside class="sidebar">
+<div class="side-head">
+<img src="logo-gouya.png" alt="گویا" class="logo-side">
+<div><strong id="school-name-app">دبیرستان پسرانه گویا</strong><span>پنل دانش‌آموز</span></div>
+</div>
+<div class="side-user"><div class="avatar" id="user-initial">ش</div>
+<div><strong id="user-name">—</strong><span id="user-code">—</span></div></div>
+<nav class="side-nav" aria-label="منوی پنل">
+<button data-tab="dashboard" class="active">پیشخوان</button>
+<button data-tab="messenger">پیام‌رسان</button>
+<button data-tab="announce">اطلاعیه‌ها</button>
+<button data-tab="onlineclass">کلاس آنلاین</button>
+<button data-tab="protest">تست حرفه‌ای</button>
+<button data-tab="discipline">موارد انضباطی</button>
+<button data-tab="onlineexam">آزمون آنلاین</button>
+<button data-tab="descriptive">برگه‌های تشریحی</button>
+<button data-tab="mobtakeran">آزمون‌های مبتکران</button>
+<button data-tab="mobtakeranres">نتیجه مبتکران</button>
+<button data-tab="examplan">برنامه آزمون</button>
+<button data-tab="teaching">تدریس و تکلیف</button>
+<button data-tab="food">سفارش غذا</button>
+<button data-tab="grades">نمرات</button>
+<button data-tab="attendance">حضور و غیاب</button>
+<button data-tab="profile">پرونده من</button>
+</nav>
+<button id="logout-btn" class="btn-ghost">خروج از حساب</button>
+</aside>
+<main class="main">
+<header class="topbar"><div><h2 id="hello-title">سلام!</h2><p id="hello-sub">—</p></div><div class="top-chip" id="avg-chip">معدل —</div></header>
+<section id="tab-dashboard" class="tab active">
+<div class="cards" id="stat-cards"></div>
+<div class="grid2">
+<div class="card"><h3>نمودار نمرات دروس</h3><div class="chart-wrap"><canvas id="grades-chart"></canvas></div></div>
+<div class="card"><h3>آخرین اطلاعیه‌ها</h3><div id="dash-ann"></div><button class="link" data-goto="announce">مشاهده همه اطلاعیه‌ها</button></div>
+</div>
+<div class="grid2">
+<div class="card"><h3>آخرین موارد انضباطی</h3><div id="dash-disc"></div><button class="link" data-goto="discipline">مشاهده پرونده انضباطی</button></div>
+<div class="card"><h3>وضعیت حضور</h3><div class="chart-wrap sm"><canvas id="att-chart"></canvas></div><p class="muted" id="att-note"></p></div>
+</div>
+</section>
+<section id="tab-messenger" class="tab"><div class="card"><h3>پیام‌رسان داخلی مدرسه</h3><p class="muted">گفت‌وگو با پشتیبانی، معلم و مدیریت — فقط داخل همین سامانه.</p><div class="msg-layout"><div class="msg-contacts" id="msg-contacts"></div><div class="msg-pane"><div class="msg-head" id="msg-head">—</div><div class="msg-list" id="chat-list"></div><form id="chat-form" class="msg-form" autocomplete="off"><input id="chat-input" placeholder="پیام بنویسید…" maxlength="500"><button type="submit" class="btn-send">ارسال</button></form></div></div></div></section>
+<section id="tab-announce" class="tab"><div class="card"><h3>اطلاعیه‌ها</h3><div id="announce-list"></div></div></section>
+<section id="tab-onlineclass" class="tab"><div class="card"><h3>کلاس آنلاین</h3><div class="empty">به‌زودی…</div></div></section>
+<section id="tab-protest" class="tab">
+<div class="protest-head"><h3 class="protest-title">تست حرفه‌ای</h3><span class="protest-chip">نهم / خوارزمی</span></div>
+<div class="ptest"><div class="ptest-top"><div><strong class="ptest-name">تست حرفه‌ای (فارسی و عربی)</strong><div class="ptest-meta">شناسه آزمون: ۱۰۰۲ • چهارشنبه ۴ آذر – ۱۲:۳۱</div><div class="ptest-meta">با نمره منفی</div></div><div class="ptest-pct">۳۳٫۳۳٪</div></div>
+<div class="ptest-badges"><span class="pbadge ok">درست: ۱۳</span><span class="pbadge bad">غلط: ۹</span><span class="pbadge dark">نزده: ۸</span></div>
+<div class="pbar"><span style="width:33.33%"></span></div>
+<button class="pbtn ghost" id="show-answers" type="button">◀ &nbsp;مشاهده پاسخ‌های من</button>
+<div class="panswers" id="my-answers" hidden><div class="parow"><span>سوال ۱ تا ۱۳</span><b class="ok">درست</b></div><div class="parow"><span>سوال ۱۴ تا ۲۲</span><b class="bad">غلط (با نمره منفی)</b></div><div class="parow"><span>سوال ۲۳ تا ۳۰</span><b>بدون پاسخ</b></div></div>
+<div class="pobjection"><input id="objection-text" placeholder="دلیل اعتراض (اختیاری)..." maxlength="300"><button class="pbtn warn" id="objection-btn" type="button">اعتراض به نمره</button></div>
+<p class="pnote" id="objection-note" hidden></p></div>
+</section>
+<section id="tab-discipline" class="tab"><div class="cards" id="disc-score"></div><div id="disc-list" class="timeline"></div></section>
+<section id="tab-onlineexam" class="tab"><div class="card"><h3>آزمون آنلاین</h3><div class="empty">اطلاعاتی موجود نیست</div></div></section>
+<section id="tab-descriptive" class="tab"><div class="card"><h3>برگه‌های تشریحی</h3><div class="empty">برگه‌ای اضافه نشده</div></div></section>
+<section id="tab-mobtakeran" class="tab"><div class="card"><h3>آزمون‌های مبتکران</h3><div class="empty">اطلاعاتی موجود نیست</div></div></section>
+<section id="tab-mobtakeranres" class="tab"><div class="card"><h3>نتیجه مبتکران</h3><div class="empty">اطلاعاتی موجود نیست</div></div></section>
+<section id="tab-examplan" class="tab"><div class="card"><h3>برنامه آزمون</h3><div class="empty">اطلاعاتی موجود نیست</div></div></section>
+<section id="tab-teaching" class="tab"><div class="card"><h3>تدریس و تکلیف</h3>
+<p class="muted">تکلیف هر معلم را جداگانه ببینید. «موارد تدریس‌شده» یعنی آنچه در کلاس گفته شد، «تکالیف آینده» یعنی کاری که باید انجام دهید. تکالیف روزهای قبل در آرشیو است.</p>
+<div class="teach-filter"><label>فیلتر معلم / درس<select id="teach-filter" class="adm-input"></select></label><label>جست‌وجو<input id="teach-search" class="adm-input" placeholder="جست‌وجو در عنوان یا توضیح..."></label></div>
+<h4 class="teach-h">📘 موارد تدریس‌شده</h4><div id="taught-list"></div>
+<h4 class="teach-h">📝 تکالیف آینده</h4><div id="homework-list"></div>
+<div class="arch-box"><button class="link" id="toggle-archive" type="button">مشاهده آرشیو تکالیف روزهای قبل ▼</button><div id="archive-list" hidden></div></div>
+</div></section>
+<section id="tab-food" class="tab"><div class="card"><h3>سفارش غذای مدرسه</h3><p class="muted">غذا را انتخاب کنید و دکمه پرداخت را بزنید. (فعلاً به درگاهی وصل نیست)</p><div class="food-grid" id="food-grid"></div><div class="food-cart"><div><strong>جمع سبد:</strong> <span id="food-total">۰ تومان</span></div><button class="btn-pay" id="pay-btn" type="button">پرداخت</button></div><p class="pnote" id="pay-note" hidden></p></div></section>
+<section id="tab-grades" class="tab"><div class="card"><h3>کارنامه نیمسال — نمرات همه دروس</h3><div class="table-wrap"><table class="tbl" id="grades-table"><thead><tr><th>درس</th><th>دبیر</th><th>مستمر</th><th>پایانی</th><th>میانگین</th><th>وضعیت</th></tr></thead><tbody></tbody></table></div></div></section>
+<section id="tab-attendance" class="tab"><div class="cards" id="att-cards"></div><div class="card"><h3>راهنمای حضور</h3><p class="muted">غیبت بیش از ۳ روز نیاز به ارائه گواهی معتبر دارد.</p></div></section>
+<section id="tab-profile" class="tab"><div class="card"><h3>پرونده دانش‌آموزی</h3><dl class="profile" id="profile-list"></dl></div><div class="card"><h3>تماس با مدرسه</h3><p class="muted" id="school-contact"></p></div></section>
+</main>
+</div>
+<div id="admin-view" class="app" hidden>
+<aside class="sidebar">
+<div class="side-head"><img src="logo-mygouya.jpg" alt="گویا" class="logo-side round"><div><strong>دبیرستان پسرانه گویا</strong><span>پنل مدیریت</span></div></div>
+<div class="side-user"><div class="avatar">م</div><div><strong>مدیر مدرسه</strong><span>admin</span></div></div>
+<nav class="side-nav" id="admin-nav">
+<button data-atab="students" class="active">دانش‌آموزان</button>
+<button data-atab="grades">نمرات</button>
+<button data-atab="discipline">انضباط</button>
+<button data-atab="teaching">تدریس و تکلیف</button>
+<button data-atab="announce">اطلاعیه‌ها</button>
+</nav>
+<button id="logout-admin-btn" class="btn-ghost">خروج از مدیریت</button>
+</aside>
+<main class="main">
+<header class="topbar"><div><h2>پنل مدیریت گویا</h2><p class="muted">ویرایش مشخصات، نمره، انضباط و تدریس و تکلیف</p></div><button class="btn-pay" id="adm-reset" type="button">بازنشانی داده‌ها</button></header>
+<section id="atab-students" class="tab active">
+<div class="card"><h3>انتخاب دانش‌آموز</h3><select id="adm-student" class="adm-input"></select><div id="adm-info" class="muted" style="margin-top:8px"></div></div>
+<div class="card"><h3>ویرایش مشخصات</h3><div class="adm-grid"><label>نام و نام خانوادگی<input id="adm-name" class="adm-input"></label><label>شماره دانش‌آموزی<input id="adm-code" class="adm-input"></label><label>پایه و کلاس<input id="adm-grade" class="adm-input"></label><label>نام پدر<input id="adm-father" class="adm-input"></label><label>تلفن تماس<input id="adm-phone" class="adm-input"></label><label>تاریخ تولد<input id="adm-birth" class="adm-input"></label></div><button class="btn-primary" id="adm-save-profile" type="button" style="max-width:240px">ذخیره مشخصات</button><p class="pnote" id="adm-profile-note" hidden></p></div>
+<div class="card"><h3>افزودن دانش‌آموز جدید</h3><div class="adm-grid"><label>نام کاربری (عدد)<input id="new-u" class="adm-input" inputmode="numeric"></label><label>رمز<input id="new-p" class="adm-input" value="1234"></label><label>نام و نام خانوادگی<input id="new-name" class="adm-input"></label><label>پایه و کلاس<input id="new-grade" class="adm-input" value="پایه نهم — کلاس ۹/۱"></label></div><button class="btn-pay" id="adm-add-student" type="button">افزودن دانش‌آموز</button></div>
+</section>
+<section id="atab-grades" class="tab">
+<div class="card"><h3>نمرات دانش‌آموز انتخاب‌شده</h3><div class="table-wrap"><table class="tbl" id="adm-grades-table"><thead><tr><th>درس</th><th>دبیر</th><th>مستمر</th><th>پایانی</th><th>حذف</th></tr></thead><tbody></tbody></table></div><button class="btn-primary" id="adm-save-grades" type="button" style="max-width:240px;margin-top:10px">ذخیره نمرات</button></div>
+<div class="card"><h3>افزودن درس جدید</h3><div class="adm-grid"><label>درس<input id="ng-lesson" class="adm-input"></label><label>دبیر<input id="ng-teacher" class="adm-input"></label><label>مستمر<input id="ng-m" class="adm-input" inputmode="decimal"></label><label>پایانی<input id="ng-p" class="adm-input" inputmode="decimal"></label></div><button class="btn-pay" id="adm-add-grade" type="button">افزودن درس</button></div>
+</section>
+<section id="atab-discipline" class="tab">
+<div class="card"><h3>موارد انضباطی دانش‌آموز انتخاب‌شده</h3><div id="adm-disc-list"></div></div>
+<div class="card"><h3>افزودن مورد انضباطی</h3><div class="adm-grid"><label>عنوان<input id="nd-title" class="adm-input" placeholder="مثلاً تشویق — ..."></label><label>تاریخ<input id="nd-date" class="adm-input" value="۵ آذر ۱۴۰۵"></label><label>نوع<select id="nd-type" class="adm-input"><option value="positive">تشویق</option><option value="negative">تذکر / اخطار</option></select></label><label>امتیاز<select id="nd-score" class="adm-input"><option>+۵</option><option>+۳</option><option>+۱۰</option><option>−۱</option><option>−۲</option><option>−۳</option></select></label></div><label>توضیح<input id="nd-desc" class="adm-input"></label><div style="margin-top:10px"><button class="btn-pay" id="adm-add-disc" type="button">افزودن مورد انضباطی</button></div></div>
+</section>
+<section id="atab-teaching" class="tab">
+<div class="card"><h3>افزودن تدریس / تکلیف (نمایش برای همه دانش‌آموزان)</h3><div class="adm-grid"><label>نوع<select id="nt-kind" class="adm-input"><option value="taught">📘 تدریس‌شده</option><option value="homework">📝 تکلیف آینده</option></select></label><label>درس<input id="nt-lesson" class="adm-input"></label><label>نام معلم<input id="nt-teacher" class="adm-input" placeholder="مثلاً آقای کریمی"></label><label>عنوان<input id="nt-title" class="adm-input"></label><label>تاریخ<input id="nt-date" class="adm-input" value="۵ آذر ۱۴۰۵"></label><label>بایگانی؟<select id="nt-arch" class="adm-input"><option value="0">فعال</option><option value="1">آرشیو (روزهای قبل)</option></select></label></div><label>توضیح<input id="nt-desc" class="adm-input"></label><div style="margin-top:10px"><button class="btn-pay" id="adm-add-teach" type="button">انتشار</button></div></div>
+<div class="card"><h3>موارد منتشرشده</h3><div id="adm-teach-list"></div></div>
+</section>
+<section id="atab-announce" class="tab">
+<div class="card"><h3>افزودن اطلاعیه جدید (نمایش برای همه دانش‌آموزان)</h3><div class="adm-grid"><label>عنوان<input id="na-title" class="adm-input"></label><label>تاریخ<input id="na-date" class="adm-input" value="۵ آذر ۱۴۰۵"></label><label>اهمیت<select id="na-imp" class="adm-input"><option value="0">عادی</option><option value="1">مهم ⭐</option></select></label></div><label>متن اطلاعیه<input id="na-text" class="adm-input"></label><div class="img-upload"><label>📷 عکس اطلاعیه (اختیاری)<input type="file" id="na-image" accept="image/*" class="adm-input"></label><div id="na-preview-wrap" hidden><img id="na-preview" alt="پیش‌نمایش عکس اطلاعیه"><div><button type="button" id="na-image-remove" class="adm-del">حذف عکس</button></div></div><small class="muted">عکس به‌صورت خودکار کوچک و فشرده می‌شود تا سریع باز شود. JPG / PNG / WebP</small></div><div style="margin-top:10px"><button class="btn-pay" id="adm-add-ann" type="button">انتشار اطلاعیه</button></div></div>
+<div class="card"><h3>اطلاعیه‌های منتشرشده</h3><div id="adm-ann-list"></div></div>
+</section>
+</main>
+</div>
+
+<div id="teacher-view" class="app" hidden>
+<aside class="sidebar">
+<div class="side-head"><img src="logo-gouya.png" alt="گویا" class="logo-side"><div><strong>دبیرستان پسرانه گویا</strong><span>پنل معلم</span></div></div>
+<div class="side-user"><div class="avatar" id="teacher-initial">م</div><div><strong id="teacher-name">—</strong><span id="teacher-sub">—</span></div></div>
+<nav class="side-nav" id="teacher-nav">
+<button data-ttab="teaching" class="active">تدریس و تکلیف من</button>
+<button data-ttab="discipline">انضباط کلاس من</button>
+<button data-ttab="students">دانش‌آموزان من</button>
+</nav>
+<button id="logout-teacher-btn" class="btn-ghost">خروج از پنل معلم</button>
+</aside>
+<main class="main">
+<header class="topbar"><div><h2 id="teacher-title">پنل معلم</h2><p class="muted" id="teacher-desc">ثبت تدریس، تکلیف و موارد انضباطی کلاس خودتان</p></div><div class="top-chip" id="teacher-chip">—</div></header>
+<section id="ttab-teaching" class="tab active">
+<div class="card"><h3>ثبت مورد جدید (درس شما)</h3><div class="adm-grid"><label>نوع<select id="tt-kind" class="adm-input"><option value="taught">📘 تدریس‌شده</option><option value="homework">📝 تکلیف آینده</option></select></label><label>درس<select id="tt-lesson" class="adm-input"></select></label><label>تاریخ<input id="tt-date" class="adm-input" value="۵ آذر ۱۴۰۵"></label></div><label>عنوان<input id="tt-title" class="adm-input" placeholder="مثلاً حل تمرین صفحه ۴۵"></label><div style="height:8px"></div><label>توضیح<input id="tt-desc" class="adm-input" placeholder="توضیح کامل..."></label><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn-pay" id="tt-add" type="button">انتشار</button></div><p class="pnote" id="tt-note" hidden></p></div>
+<div class="card"><h3>موارد منتشرشده من</h3><div id="tt-list"></div></div>
+</section>
+<section id="ttab-discipline" class="tab">
+<div class="card"><h3>ثبت مورد انضباطی برای دانش‌آموز کلاس من</h3><div class="adm-grid"><label>دانش‌آموز<select id="tt-student" class="adm-input"></select></label><label>عنوان<input id="ttd-title" class="adm-input" placeholder="مثلاً تشویق — مشارکت"></label><label>تاریخ<input id="ttd-date" class="adm-input" value="۵ آذر ۱۴۰۵"></label><label>نوع<select id="ttd-type" class="adm-input"><option value="positive">تشویق</option><option value="negative">تذکر / اخطار</option></select></label><label>امتیاز<select id="ttd-score" class="adm-input"><option>+۵</option><option>+۳</option><option>+۱۰</option><option>−۱</option><option>−۲</option><option>−۳</option></select></label></div><label>توضیح<input id="ttd-desc" class="adm-input"></label><div style="margin-top:10px"><button class="btn-pay" id="ttd-add" type="button">ثبت مورد انضباطی</button></div><p class="pnote" id="ttd-note" hidden></p></div>
+<div class="card"><h3>آخرین موارد ثبت‌شده توسط شما</h3><div id="tt-disc-list"></div></div>
+</section>
+<section id="ttab-students" class="tab">
+<div class="card"><h3>دانش‌آموزان کلاس من</h3><div id="tt-students"></div></div>
+</section>
+</main>
+</div>
+
+<script src="chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,486 @@
+{
+  "school": {
+    "address": "خیابان سهروردی، خیابان قندی غربی، نبش کوچه سوم، پلاک 34",
+    "name": "دبیرستان پسرانه گویا",
+    "period": "متوسطه اول غیرانتفاعی",
+    "phone": "۰۲۱-۸۸۷۶۷۵۹۳ • ۰۲۱-۸۸۷۶۷۵۹۶",
+    "slogan": "مدرسه امروز، جامعه فردا",
+    "year": "سال تحصیلی ۱۴۰۵-۱۴۰۶"
+  },
+  "announcements": [
+    {
+      "id": "a1",
+      "title": "جلسه اولیا و مربیان",
+      "date": "۶ آذر ۱۴۰۵",
+      "text": "جلسه اولیا و مربیان پایه نهم پنجشنبه ساعت ۱۰ در سالن مدرسه برگزار می‌شود.",
+      "important": true
+    }
+  ],
+  "teaching": [
+    {
+      "id": "t1",
+      "kind": "taught",
+      "lesson": "ریاضی",
+      "title": "تدریس فصل ۴ — معادله خط",
+      "desc": "صفحات ۶۰ تا ۶۸ تدریس شد + حل تمرین ۱ تا ۵ سر کلاس.",
+      "date": "۴ آذر ۱۴۰۵",
+      "teacher": "آقای علی میرزایی",
+      "ts": 1795694723876,
+      "archived": false
+    },
+    {
+      "id": "t2",
+      "kind": "homework",
+      "lesson": "عربی",
+      "title": "تکلیف: ترجمه درس ۳",
+      "desc": "ترجمه متن درس سوم + حفظ لغات جدید برای جلسه بعد.",
+      "date": "۵ آذر ۱۴۰۵",
+      "teacher": "آقای حسین لاسمی",
+      "ts": 1795694823876,
+      "archived": false
+    },
+    {
+      "id": "t3",
+      "kind": "homework",
+      "lesson": "فیزیک",
+      "title": "تکلیف هفته گذشته (آرشیو)",
+      "desc": "حل تمرین‌های فصل ۲ — مهلت آن تمام شده و در آرشیو است.",
+      "date": "۲۸ آبان ۱۴۰۵",
+      "teacher": "آقای کریمی",
+      "ts": 1795694023876,
+      "archived": true
+    }
+  ],
+  "students": [
+    {
+      "username": "90101",
+      "password": "1234",
+      "name": "شهداد نیک فرجام",
+      "code": "۹۰۱۰۱",
+      "grade": "پایه نهم — کلاس ۹/۱",
+      "birth": "۱۳۹۱/۰۶/۱۵",
+      "father": "بهنام نیک فرجام",
+      "phone": "۰۹۱۲۳۴۵۶۷۸۹",
+      "average": 18.45,
+      "rank": "نفر ۲ کلاس",
+      "attendance": {
+        "present": 72,
+        "absent": 2,
+        "late": 1
+      },
+      "grades": [
+        {
+          "lesson": "ریاضی",
+          "teacher": "آقای علی میرزایی",
+          "marashi": 18.5,
+          "payani": 19
+        },
+        {
+          "lesson": "فارسی",
+          "teacher": "آقای ایرانپور",
+          "marashi": 18,
+          "payani": 18.5
+        },
+        {
+          "lesson": "عربی",
+          "teacher": "آقای حسین لاسمی",
+          "marashi": 19,
+          "payani": 18
+        },
+        {
+          "lesson": "پیام‌های آسمانی",
+          "teacher": "آقای ادیب",
+          "marashi": 19.5,
+          "payani": 19
+        },
+        {
+          "lesson": "قرآن",
+          "teacher": "آقای ادیب",
+          "marashi": 19,
+          "payani": 19.5
+        },
+        {
+          "lesson": "زبان انگلیسی",
+          "teacher": "آقای رستمی",
+          "marashi": 17.5,
+          "payani": 18
+        },
+        {
+          "lesson": "فیزیک",
+          "teacher": "آقای کریمی",
+          "marashi": 18,
+          "payani": 17.5
+        },
+        {
+          "lesson": "شیمی",
+          "teacher": "آقای رضایی",
+          "marashi": 18.5,
+          "payani": 18
+        },
+        {
+          "lesson": "مطالعات اجتماعی",
+          "teacher": "آقای شریفی",
+          "marashi": 18.5,
+          "payani": 18
+        },
+        {
+          "lesson": "کار و فناوری",
+          "teacher": "آقای صادقی",
+          "marashi": 19,
+          "payani": 18.5
+        },
+        {
+          "lesson": "آمادگی دفاعی",
+          "teacher": "آقای مرادی",
+          "marashi": 18,
+          "payani": 18.5
+        }
+      ],
+      "discipline": [
+        {
+          "date": "۲ آذر ۱۴۰۵",
+          "title": "تشویق — فعالیت کلاسی",
+          "type": "positive",
+          "desc": "مشارکت فعال در درس ریاضی و حل تمرین پای تخته.",
+          "score": "+۵"
+        },
+        {
+          "date": "۲۰ آبان ۱۴۰۵",
+          "title": "تذکر — تأخیر در ورود",
+          "type": "negative",
+          "desc": "تأخیر در ورود به مدرسه. تذکر شفاهی داده شد.",
+          "score": "−۲"
+        },
+        {
+          "date": "۱۰ آبان ۱۴۰۵",
+          "title": "تشویق — کمک به هم‌کلاسی",
+          "type": "positive",
+          "desc": "کمک به هم‌کلاسی در جبران درس عقب‌افتاده.",
+          "score": "+۳"
+        }
+      ]
+    },
+    {
+      "username": "90102",
+      "password": "1234",
+      "name": "عرفان برنگی",
+      "code": "۹۰۱۰۲",
+      "grade": "پایه نهم — کلاس ۹/۱",
+      "birth": "۱۳۹۱/۰۳/۲۲",
+      "father": "حمید برنگی",
+      "phone": "۰۹۱۹۸۷۶۵۴۳۲",
+      "average": 17.05,
+      "rank": "نفر ۷ کلاس",
+      "attendance": {
+        "present": 70,
+        "absent": 3,
+        "late": 4
+      },
+      "grades": [
+        {
+          "lesson": "ریاضی",
+          "teacher": "آقای نقدی",
+          "marashi": 16,
+          "payani": 16.5
+        },
+        {
+          "lesson": "فارسی",
+          "teacher": "آقای ایرانپور",
+          "marashi": 17,
+          "payani": 16.5
+        },
+        {
+          "lesson": "عربی",
+          "teacher": "آقای حسین لاسمی",
+          "marashi": 17.5,
+          "payani": 17
+        },
+        {
+          "lesson": "پیام‌های آسمانی",
+          "teacher": "آقای ادیب",
+          "marashi": 18,
+          "payani": 17.5
+        },
+        {
+          "lesson": "قرآن",
+          "teacher": "آقای ادیب",
+          "marashi": 18.5,
+          "payani": 18
+        },
+        {
+          "lesson": "زبان انگلیسی",
+          "teacher": "آقای رستمی",
+          "marashi": 16.5,
+          "payani": 17
+        },
+        {
+          "lesson": "فیزیک",
+          "teacher": "آقای کریمی",
+          "marashi": 17,
+          "payani": 16
+        },
+        {
+          "lesson": "شیمی",
+          "teacher": "آقای رضایی",
+          "marashi": 17,
+          "payani": 16.5
+        },
+        {
+          "lesson": "مطالعات اجتماعی",
+          "teacher": "آقای شریفی",
+          "marashi": 17.5,
+          "payani": 17
+        },
+        {
+          "lesson": "کار و فناوری",
+          "teacher": "آقای صادقی",
+          "marashi": 17,
+          "payani": 17.5
+        },
+        {
+          "lesson": "آمادگی دفاعی",
+          "teacher": "آقای مرادی",
+          "marashi": 17,
+          "payani": 16.5
+        }
+      ],
+      "discipline": [
+        {
+          "date": "۱ آذر ۱۴۰۵",
+          "title": "تذکر — فراموشی تکلیف",
+          "type": "negative",
+          "desc": "عدم ارائه تکلیف ریاضی برای دومین بار.",
+          "score": "−۳"
+        },
+        {
+          "date": "۱۵ آبان ۱۴۰۵",
+          "title": "تشویق — پیشرفت درسی",
+          "type": "positive",
+          "desc": "پیشرفت در آزمون زبان نسبت به ماه قبل.",
+          "score": "+۵"
+        }
+      ]
+    },
+    {
+      "username": "90103",
+      "password": "1234",
+      "name": "رادمهر احمدی",
+      "code": "۹۰۱۰۳",
+      "grade": "پایه نهم — کلاس ۹/۲",
+      "birth": "۱۳۹۱/۰۹/۰۸",
+      "father": "سعید احمدی",
+      "phone": "۰۹۳۵۱۱۲۲۳۳۴",
+      "average": 17.68,
+      "rank": "نفر ۵ کلاس",
+      "attendance": {
+        "present": 74,
+        "absent": 1,
+        "late": 2
+      },
+      "grades": [
+        {
+          "lesson": "ریاضی",
+          "teacher": "آقای امیدی",
+          "marashi": 17,
+          "payani": 17.5
+        },
+        {
+          "lesson": "فارسی",
+          "teacher": "آقای ایرانپور",
+          "marashi": 18,
+          "payani": 17.5
+        },
+        {
+          "lesson": "عربی",
+          "teacher": "آقای حسین لاسمی",
+          "marashi": 18,
+          "payani": 18.5
+        },
+        {
+          "lesson": "پیام‌های آسمانی",
+          "teacher": "آقای ادیب",
+          "marashi": 18.5,
+          "payani": 18
+        },
+        {
+          "lesson": "قرآن",
+          "teacher": "آقای ادیب",
+          "marashi": 19,
+          "payani": 18.5
+        },
+        {
+          "lesson": "زبان انگلیسی",
+          "teacher": "آقای رستمی",
+          "marashi": 17,
+          "payani": 16.5
+        },
+        {
+          "lesson": "فیزیک",
+          "teacher": "آقای کریمی",
+          "marashi": 17.5,
+          "payani": 18
+        },
+        {
+          "lesson": "شیمی",
+          "teacher": "آقای رضایی",
+          "marashi": 17,
+          "payani": 17.5
+        },
+        {
+          "lesson": "مطالعات اجتماعی",
+          "teacher": "آقای شریفی",
+          "marashi": 16.5,
+          "payani": 17
+        },
+        {
+          "lesson": "کار و فناوری",
+          "teacher": "آقای صادقی",
+          "marashi": 18,
+          "payani": 17.5
+        },
+        {
+          "lesson": "آمادگی دفاعی",
+          "teacher": "آقای مرادی",
+          "marashi": 18,
+          "payani": 18
+        }
+      ],
+      "discipline": [
+        {
+          "date": "۲۸ آبان ۱۴۰۵",
+          "title": "تشویق — نظم کلاسی",
+          "type": "positive",
+          "desc": "همکاری در نظم کلاس و مسئولیت کتابخانه.",
+          "score": "+۴"
+        },
+        {
+          "date": "۱۲ آبان ۱۴۰۵",
+          "title": "تذکر — صحبت در کلاس",
+          "type": "negative",
+          "desc": "صحبت مکرر در کلاس درس. تذکر شفاهی.",
+          "score": "−۱"
+        }
+      ]
+    }
+  ],
+  "teachers": [
+    {
+      "username": "mirzaei",
+      "password": "1234",
+      "name": "آقای علی میرزایی",
+      "lesson": "ریاضی",
+      "classes": [
+        "۹/۱"
+      ]
+    },
+    {
+      "username": "naghdi",
+      "password": "1234",
+      "name": "آقای نقدی",
+      "lesson": "ریاضی",
+      "classes": [
+        "۹/۱"
+      ]
+    },
+    {
+      "username": "omidi",
+      "password": "1234",
+      "name": "آقای امیدی",
+      "lesson": "ریاضی",
+      "classes": [
+        "۹/۲"
+      ]
+    },
+    {
+      "username": "iranpour",
+      "password": "1234",
+      "name": "آقای ایرانپور",
+      "lesson": "فارسی",
+      "classes": [
+        "۹/۱",
+        "۹/۲"
+      ]
+    },
+    {
+      "username": "lasemi",
+      "password": "1234",
+      "name": "آقای حسین لاسمی",
+      "lesson": "عربی",
+      "classes": [
+        "۹/۱",
+        "۹/۲"
+      ]
+    },
+    {
+      "username": "adib",
+      "password": "1234",
+      "name": "آقای ادیب",
+      "lesson": "پیام‌های آسمانی",
+      "lesson2": "قرآن",
+      "classes": [
+        "۹/۱",
+        "۹/۲"
+      ]
+    },
+    {
+      "username": "rostami",
+      "password": "1234",
+      "name": "آقای رستمی",
+      "lesson": "زبان انگلیسی",
+      "classes": [
+        "۹/۱",
+        "۹/۲"
+      ]
+    },
+    {
+      "username": "karimi",
+      "password": "1234",
+      "name": "آقای کریمی",
+      "lesson": "فیزیک",
+      "classes": [
+        "۹/۱",
+        "۹/۲"
+      ]
+    },
+    {
+      "username": "rezaei",
+      "password": "1234",
+      "name": "آقای رضایی",
+      "lesson": "شیمی",
+      "classes": [
+        "۹/۱",
+        "۹/۲"
+      ]
+    },
+    {
+      "username": "sharifi",
+      "password": "1234",
+      "name": "آقای شریفی",
+      "lesson": "مطالعات اجتماعی",
+      "classes": [
+        "۹/۱",
+        "۹/۲"
+      ]
+    },
+    {
+      "username": "sadeghi",
+      "password": "1234",
+      "name": "آقای صادقی",
+      "lesson": "کار و فناوری",
+      "classes": [
+        "۹/۱",
+        "۹/۲"
+      ]
+    },
+    {
+      "username": "moradi",
+      "password": "1234",
+      "name": "آقای مرادی",
+      "lesson": "آمادگی دفاعی",
+      "classes": [
+        "۹/۱",
+        "۹/۲"
+      ]
+    }
+  ]
+}
